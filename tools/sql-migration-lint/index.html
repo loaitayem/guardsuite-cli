@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>SQL migration linter for Postgres and SQLite</title>
+  <meta name="description" content="Lint a Postgres or SQLite migration in SQLGuard. Spot index builds that block writes, transaction conflicts and unbounded updates before running SQL.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/sql-migration-lint/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SQLGuard",
+  "url": "https://loaitayem.github.io/sqlguard-migrations/",
+  "description": "Lint a Postgres or SQLite migration in SQLGuard. Spot index builds that block writes, transaction conflicts and unbounded updates before running SQL.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / SQLGuard</div>
+      <h1>How do I check a SQL migration for lock risks?</h1>
+      <p>Choose the database dialect first, then paste the migration as it will run. SQLGuard highlights statements to review and shows the highest Postgres lock level it finds. Keep transaction boundaries in the input.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/sqlguard-migrations/" rel="noreferrer">Try SQLGuard free ↗</a>
+        <a href="https://github.com/loaitayem/sqlguard-migrations" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>Postgres · existing table</figcaption>
+            <pre><code>CREATE INDEX orders_day ON orders (placed_at);</code></pre>
+          </figure>
+          <div class="finding"><strong>SG-001</strong><p>SQLGuard warns that building this index without CONCURRENTLY takes a SHARE lock and blocks writes to orders during the build.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>An index can make checkout wait</h2>
+        <p>Suppose the reporting team wants faster queries by order date. The migration adds an index without changing a single order. Even so, an application trying to insert the next order can wait for the index build. Read the lock finding in terms of what else needs to happen on that table.</p>
+        <p>Look at the proposed rewrite for this statement. The preview can add CONCURRENTLY when the statement sits outside a transaction. Now wrap the rewritten statement in BEGIN and COMMIT and run the check again. A different rule flags the transaction conflict. Check whether your migration runner adds its own transaction around a file.</p>
+        <h2>What SQLGuard checks</h2>
+        <ul>
+          <li>Index creation or removal without CONCURRENTLY on existing Postgres tables.</li>
+          <li>Concurrent index statements inside an explicit transaction block.</li>
+          <li>New check or foreign key constraints without NOT VALID and changes to column types.</li>
+          <li>Writes without a WHERE clause and missing lock timeout settings.</li>
+        </ul>
+        <h2>Keep the dialect with the review</h2>
+        <p>Load the SQLite Migration sample and switch the dialect to Postgres without changing the text. The different findings show why it helps to name the target database in a review. Use the dialect the migration will actually run against before you decide which suggestions to keep.</p>
+        <p>Read the surrounding statements as well as the line the warning points to. An index on a table created in the same file has a different context from one on a busy orders table. The preview shows proposed edits only. It cannot tell you how long a build will take with your data.</p>
+        <h2>Run SQLGuard locally</h2>
+        <p>Serve the playground branch over HTTP and open the Transaction-Block Trap sample. Compare the two statements in that file, then download the Markdown report to keep the findings with the migration review.</p>
+        <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/sqlguard-migrations
+cd sqlguard-migrations
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../openapi-breaking-changes/">Find breaking OpenAPI changes →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>To review migrations alongside five other repository audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

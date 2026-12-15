@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>OpenAPI breaking changes checker for YAML and JSON</title>
+  <meta name="description" content="Diff two OpenAPI 3.0 or 3.1 specs in SpecGuard. See removed endpoints, required parameters and changed responses, then export a Markdown changelog.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/openapi-breaking-changes/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SpecGuard",
+  "url": "https://loaitayem.github.io/specguard-openapi-diff/",
+  "description": "Diff two OpenAPI 3.0 or 3.1 specs in SpecGuard. See removed endpoints, required parameters and changed responses, then export a Markdown changelog.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / SpecGuard</div>
+      <h1>How do I find breaking changes between two OpenAPI specs?</h1>
+      <p>Put the contract your clients use in Base and the proposed release in Head. SpecGuard compares the two OpenAPI documents in your browser. Filter for breaking changes to see which calls need attention before release.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/specguard-openapi-diff/" rel="noreferrer">Try SpecGuard free ↗</a>
+        <a href="https://github.com/loaitayem/specguard-openapi-diff" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>Base · released</figcaption>
+            <pre><code>openapi: 3.0.3
+info: {title: Books, version: "1"}
+paths:
+  /books:
+    get:
+      responses:
+        "200": {description: OK}</code></pre>
+          </figure>
+          <figure>
+            <figcaption>Head · candidate</figcaption>
+            <pre><code>openapi: 3.0.3
+info: {title: Books, version: "1"}
+paths: {}</code></pre>
+          </figure>
+          <div class="finding"><strong>SG-DIFF-001</strong><p>SpecGuard reports one breaking change. The candidate removed the /books path that the released document exposed.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>Read the change from the client’s side</h2>
+        <p>Imagine a reading list that loads its titles with GET /books. The new document is still readable YAML, but a developer building a client from it would have no operation to call for that list. A successful parse tells you very little about whether an existing client can keep working.</p>
+        <p>Swap the documents in the editors. The same difference now describes an addition. This is a useful way to catch an accidental reversal when the result says a familiar endpoint is new. Check which version shipped before you decide how to describe the release.</p>
+        <h2>What SpecGuard checks</h2>
+        <ul>
+          <li>Removed paths or methods and new parameters that callers must supply.</li>
+          <li>Narrower enums that exclude a value a client could previously send.</li>
+          <li>Response fields that disappear or change type between releases.</li>
+          <li>Deprecations and removed optional items, which appear as warnings.</li>
+        </ul>
+        <h2>Turn the diff into release notes</h2>
+        <p>Search the change list for one path and read the method and location on each row. If the endpoint remains, inspect the fields a client actually consumes. Losing a response field can matter just as much as losing the operation. Mark the affected calls in your release notes and explain how callers should adapt.</p>
+        <p>Copy or download the Markdown changelog while both versions are loaded. Only local references resolve, so check whether a shared schema lives in a separate document before you rely on the comparison. Each editor accepts up to 300,000 characters. A parse error identifies the side to correct before you try again.</p>
+        <h2>Run SpecGuard locally</h2>
+        <p>Serve the checkout with Python and load Breaking API Release. Compare its results with Backward-Compatible Feature Release before substituting your own YAML or JSON.</p>
+        <pre><code>git clone --branch main --single-branch https://github.com/loaitayem/specguard-openapi-diff
+cd specguard-openapi-diff
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../sql-migration-lint/">Check a SQL migration for lock risks →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>For OpenAPI contract lint alongside five other audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

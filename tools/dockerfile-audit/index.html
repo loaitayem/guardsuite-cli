@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Dockerfile audit and Docker Compose checker</title>
+  <meta name="description" content="Review a Dockerfile or Docker Compose file in DockerGuard. Check file copies, final users and package cleanup, then preview a unified diff.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/dockerfile-audit/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DockerGuard",
+  "url": "https://loaitayem.github.io/dockerguard-audit/",
+  "description": "Review a Dockerfile or Docker Compose file in DockerGuard. Check file copies, final users and package cleanup, then preview a unified diff.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / DockerGuard</div>
+      <h1>How do I audit a Dockerfile before building the image?</h1>
+      <p>Paste the Dockerfile into DockerGuard and select Dockerfile if detection picks the wrong file type. Read the findings next to the proposed diff. You can see the suggested edits without building an image or changing the file.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/dockerguard-audit/" rel="noreferrer">Try DockerGuard free ↗</a>
+        <a href="https://github.com/loaitayem/dockerguard-audit" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>Dockerfile</figcaption>
+            <pre><code>FROM node:22
+WORKDIR /app
+ADD app.js ./
+USER node
+CMD ["node", "app.js"]</code></pre>
+          </figure>
+          <div class="finding"><strong>DG-005</strong><p>Line 3 uses ADD for a local JavaScript file. The preview suggests COPY app.js ./ instead.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>Choose the instruction that describes the copy</h2>
+        <p>Here the image needs one ordinary file in the working directory. A reviewer can read COPY and know exactly what the instruction is meant to do. ADD has additional behavior for inputs such as local archives. Check whether a build depends on that behavior before accepting a replacement elsewhere.</p>
+        <p>Look at the file path in the preview and compare it with the original. In this case the source and destination stay the same. Change just the instruction in the editor and filter the table by the rule number. Other findings, such as a missing health check, have their own reasons to stay visible.</p>
+        <h2>What DockerGuard checks</h2>
+        <ul>
+          <li>Use of ADD for local files where COPY would express the same intent.</li>
+          <li>A final stage that runs as root, including user settings inherited from a named stage.</li>
+          <li>Package installation without apt list cleanup or without the option to skip recommended packages.</li>
+          <li>Simple shell forms of CMD and ENTRYPOINT that can use exec form.</li>
+        </ul>
+        <h2>Read the last stage first</h2>
+        <p>A build stage may need a different user from the one that runs the application. Trace the final FROM line back to its named stage and look for the last USER that applies. The multi-stage check takes that inheritance into account. The hardened sample gives you a second Dockerfile to compare.</p>
+        <p>Treat the reclaimable space figure as a model. Measure the built image separately if size is the decision you need to make. For a Compose review, switch file type and inspect its findings independently. The free Compose rules leave environment values outside the audit.</p>
+        <h2>Run DockerGuard locally</h2>
+        <p>Serve the checkout over HTTP so the browser can load its modules. Drop in one file, inspect the proposed changes, and download a Markdown report if you want to discuss them before editing.</p>
+        <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/dockerguard-audit
+cd dockerguard-audit
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../kubernetes-manifest-audit/">Audit a Kubernetes manifest →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>For Dockerfile and Compose checks among six audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

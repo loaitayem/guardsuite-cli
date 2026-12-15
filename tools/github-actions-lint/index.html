@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>GitHub Actions workflow linter and cron debugger</title>
+  <meta name="description" content="Lint workflow YAML with ActionGuard. Check job timeouts, dependencies and runner labels, or preview the next five runs of a cron schedule.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/github-actions-lint/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "ActionGuard",
+  "url": "https://loaitayem.github.io/actionguard-ci-lint/",
+  "description": "Lint workflow YAML with ActionGuard. Check job timeouts, dependencies and runner labels, or preview the next five runs of a cron schedule.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / ActionGuard</div>
+      <h1>How do I lint a GitHub Actions workflow before I push?</h1>
+      <p>Paste one workflow into the Workflow Auditor. ActionGuard points to the line that triggered each rule and suggests a fix. Use the separate Cron Debugger when the question is when a scheduled job will run.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/actionguard-ci-lint/" rel="noreferrer">Try ActionGuard free ↗</a>
+        <a href="https://github.com/loaitayem/actionguard-ci-lint" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>.github/workflows/docs.yml</figcaption>
+            <pre><code>on: workflow_dispatch
+permissions: read-all
+jobs:
+  docs:
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo docs</code></pre>
+          </figure>
+          <div class="finding"><strong>AG-001</strong><p>The docs job has no timeout-minutes setting. ActionGuard warns on line 4, where the job begins.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>Give each job a time budget</h2>
+        <p>A short documentation build can spend most of its time waiting for a command that never finishes. Look at a few recent runs of the same job and choose a limit that leaves room for a slow build. An integration job and a formatting check rarely need the same allowance.</p>
+        <p>In the example, add timeout-minutes: 15 at the same indentation as runs-on and watch the warning disappear. That number is just a way to exercise the rule. The linter checks that the job declares a timeout. It has no run history from which to choose a useful limit for your project.</p>
+        <h2>What ActionGuard checks</h2>
+        <ul>
+          <li>Missing job timeouts, retired runner labels and deprecated workflow commands.</li>
+          <li>Unknown jobs in needs, circular dependencies and duplicate step identifiers.</li>
+          <li>Push or pull request workflows that omit a concurrency group.</li>
+          <li>Invalid cron expressions and schedules that run more often than every five minutes.</li>
+        </ul>
+        <h2>Read a schedule before committing it</h2>
+        <p>Try the weekday preset in Cron Debugger. Read the plain English explanation and compare the five upcoming runs with the days you expect. The preview uses UTC. When both the day of the month and the weekday are restricted, either can match. Check the date as well as the hour.</p>
+        <p>Return to the workflow tab to review the rest of the file. The YAML reader handles a subset of YAML and does not expand anchors or aliases. For a file with multiple documents, only the first is read. Export the findings as Markdown for a review or download JSON for another local check.</p>
+        <h2>Run ActionGuard locally</h2>
+        <p>From the repository folder, serve the static files and open Clean Production CI. Try removing a timeout there to see which job the rule names in a longer workflow.</p>
+        <pre><code>git clone --branch main --single-branch https://github.com/loaitayem/actionguard-ci-lint
+cd actionguard-ci-lint
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../dockerfile-audit/">Audit a Dockerfile or Compose file →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>To include workflow lint in six repository audits with one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

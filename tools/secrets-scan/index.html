@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Local secrets scanner for source files and config</title>
+  <meta name="description" content="Use SecretsGuard to check a source file for hardcoded credentials and high-entropy assignments. Try a synthetic example and inspect a redacted diff.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/secrets-scan/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "SecretsGuard",
+  "url": "https://loaitayem.github.io/secretsguard-scan/",
+  "description": "Use SecretsGuard to check a source file for hardcoded credentials and high-entropy assignments. Try a synthetic example and inspect a redacted diff.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / SecretsGuard</div>
+      <h1>How do I scan a file for secrets before committing it?</h1>
+      <p>Start with a synthetic preset in SecretsGuard. The scanner runs in your browser and reports a rule and a location for each match. Use those coordinates to review your own file without copying its contents into a discussion.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/secretsguard-scan/" rel="noreferrer">Try SecretsGuard free ↗</a>
+        <a href="https://github.com/loaitayem/secretsguard-scan" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>Synthetic input</figcaption>
+            <pre><code>DB_PASSWORD="purple-paper-airplane"</code></pre>
+          </figure>
+          <div class="finding"><strong>SEC-009</strong><p>SecretsGuard reports a hardcoded credential assignment on line 1. The words in this example are made up. The finding identifies the assignment without repeating its value.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>Why a made-up value gets a finding</h2>
+        <p>A password field with a literal string looks like a credential even when the author meant it as a teaching example. The scanner can recognize the shape of the assignment. It cannot tell who wrote the line or whether the application ever reads it. That distinction matters when reviewing fixtures.</p>
+        <p>Open the redacted diff alongside the original editor. It illustrates where an environment reference might replace a literal. Check how the application actually reads its configuration before choosing a replacement. Make any changes in the source editor you normally use and scan the revised text again.</p>
+        <h2>What SecretsGuard checks</h2>
+        <ul>
+          <li>Credential formats such as private key blocks and connection strings containing a password.</li>
+          <li>Literal assignments to credential fields and values with unusually varied characters.</li>
+          <li>Hardcoded authorization values and recognized service token formats.</li>
+          <li>Missing ignore patterns in the supplied .gitignore example.</li>
+        </ul>
+        <h2>Share the finding without sharing the input</h2>
+        <p>The input editor still shows the text you loaded. Keep it out of screenshots and screen shares when reviewing a real file. The findings and exports use scanner metadata. Read through the Markdown output before sharing it and use the rule identifier and location to explain what needs attention.</p>
+        <p>For a second example, choose the .gitignore preset and switch to its JavaScript sample file. Compare the kind of finding you get from each selection. A check of one file cannot tell you what other files or earlier revisions contain. Keep that scope clear when writing up the review.</p>
+        <h2>Run SecretsGuard locally</h2>
+        <p>Run the static site locally and try a synthetic preset before opening a file. The editor accepts one UTF-8 file up to one MiB. Use the severity filter to inspect one group of findings at a time.</p>
+        <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/secretsguard-scan
+cd secretsguard-scan
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../env-schema-diff/">Compare a .env file with its schema →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>SecretsGuard is a separate scanner. For six repository audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

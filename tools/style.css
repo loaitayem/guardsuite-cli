@@ -1,0 +1,107 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1414;
+  --panel: #141e1e;
+  --line: #30433f;
+  --text: #eef5ef;
+  --muted: #b4c8c2;
+  --mint: #a9f7c9;
+  --warm: #f9c584;
+  --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+  font: 106.25%/1.65 system-ui, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+* { box-sizing: border-box }
+body, figure, h1, h2, p, pre { margin: 0 }
+.wrap { width: min(66rem, 90%); margin: auto }
+a { color: var(--mint); text-underline-offset: .22em }
+a:hover { color: white }
+:focus-visible { outline: 3px solid var(--warm); outline-offset: 5px }
+.skip { position: absolute; top: -8rem; left: 1rem; background: var(--bg); padding: .7rem }
+.skip:focus { top: 1rem }
+header { border-bottom: 1px solid var(--line) }
+nav, footer, .actions, .more, .brand, .demo figcaption {
+  display: flex; align-items: center; gap: 1.5rem; flex-wrap: wrap;
+}
+nav, footer { padding-block: 1.2rem; font-size: .9rem }
+nav a, .button, .card, .demo a { text-decoration: none; font-weight: 650 }
+.brand { margin-right: auto; gap: .55rem; font-size: 1.12rem; color: var(--text); letter-spacing: -.04em }
+.brand span {
+  display: grid; place-items: center; width: 1.65rem; height: 1.85rem;
+  background: var(--mint); color: var(--bg); font-weight: 900;
+  clip-path: polygon(50% 0, 100% 16%, 95% 68%, 50% 100%, 5% 68%, 0 16%);
+}
+h1, h2, strong { text-wrap: balance; line-height: 1.14 }
+h1 { font-size: clamp(2rem, 5.1vw, 3.55rem); letter-spacing: -.056em; max-width: 26ch; margin: .4em 0 }
+h2 { font-size: clamp(1.35rem, 3vw, 1.7rem); letter-spacing: -.035em }
+p, li, footer { color: var(--muted) }
+p { max-width: 70ch; margin-top: .9rem }
+.label, small, figcaption, .finding strong { font: 600 .78rem/1.5 var(--mono) }
+.label, small { color: var(--mint); letter-spacing: .08em; text-transform: uppercase }
+.intro, .hero { padding-block: clamp(2.4rem, 6vw, 4.6rem) }
+.hero, .layout { display: grid; grid-template-columns: 1.35fr 1fr; gap: clamp(2rem, 6vw, 5rem) }
+.hero { align-items: center }
+.hero h1 { font-size: clamp(2.2rem, 5.8vw, 4.5rem); line-height: 1.02 }
+.hero h1 span, .demo b { color: var(--mint) }
+.intro p, .hero p { font-size: 1.1rem; max-width: 58ch }
+.actions, .hero .button { margin-top: 1.6rem }
+.button { display: inline-block; padding: .7rem 1.1rem; color: #10251b; background: var(--mint); border-radius: .5rem }
+.button:hover { background: #d4ffe5; color: #10251b }
+.demo, .panel, .suite, .card { background: var(--panel); border: 1px solid var(--line); border-radius: .85rem }
+.demo { box-shadow: .75rem .75rem 0 #20302c; margin: 0 1rem .75rem 0 }
+.demo figcaption, .demo a { padding: 1rem 1.4rem; display: flex; justify-content: space-between }
+.demo pre { padding: 1.5rem; font-size: 1.1rem }
+.demo span, figcaption { color: var(--muted) }
+.demo a, .demo em, .finding strong { color: var(--warm); font-style: normal }
+.demo a:hover { text-decoration: underline }
+#library { scroll-margin: 1rem }
+.grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: .85rem; padding: 0; list-style: none; margin-top: 1.5rem }
+.card { display: flex; align-items: center; padding: 1.3rem; gap: 1.15rem; color: var(--text); height: 100%; --ink: var(--mint) }
+.card:hover { border-color: var(--ink); background: #1a2826 }
+.card small { color: var(--ink); font-size: .7rem }
+.card strong { display: block; font-size: 1.09rem; margin-top: .25rem; letter-spacing: -.025em }
+.c1 { --ink: #afccff }
+.c2 { --ink: #d4b9fa }
+.c3 { --ink: var(--warm) }
+.arr { margin-left: auto; font-size: 1.3rem; color: var(--ink) }
+.file {
+  flex: none; position: relative; display: grid; place-items: center;
+  width: 2.55rem; height: 3rem; padding-top: .35rem; font: 750 .8rem var(--mono);
+  background: var(--ink); color: var(--bg); border-radius: .22rem;
+  clip-path: polygon(0 0, 68% 0, 100% 27%, 100% 100%, 0 100%);
+}
+.file::before { content: ""; position: absolute; top: 0; right: 0; background: #0005; width: 32%; height: 27% }
+.layout { border-top: 1px solid var(--line); padding-block: 2.3rem }
+.layout > * { min-width: 0 }
+aside { grid-column: 2; grid-row: 1 }
+.panel { overflow: hidden }
+.panel h2 { font: 650 1rem system-ui; padding: 1.2rem }
+.panel figcaption { padding: .7rem 1.2rem; border-top: 1px solid var(--line) }
+pre, code { font: .85rem/1.65 var(--mono); overflow-wrap: anywhere; white-space: pre-wrap }
+pre { padding: 1.2rem; background: #091010; color: var(--text) }
+article pre { margin-top: 1rem; border-radius: .5rem }
+.finding { padding: 1.2rem; background: #27241f }
+.finding p { font-size: .95rem; margin-top: .4rem; color: #e5d7c5 }
+article h2:not(:first-child) { margin-top: 2.2rem }
+article ul { padding-left: 1.25rem }
+article li { margin-block: .6rem }
+article li::marker { color: var(--mint) }
+.more { border-top: 1px solid var(--line); padding-top: 1.5rem }
+.suite { padding: clamp(1.2rem, 4vw, 2rem); margin-block: 2.5rem }
+.suite p { max-width: 85ch }
+summary { margin-top: 1rem; color: var(--mint); cursor: pointer }
+footer { justify-content: space-between; border-top: 1px solid var(--line) }
+@media (max-width: 52rem) {
+  .grid, .hero, .layout { grid-template-columns: 1fr }
+  aside { grid-column: 1 }
+  .demo { max-width: 30rem }
+}
+@media (max-width: 33rem) {
+  nav, footer, .actions, .more { gap: .7rem; font-size: .83rem }
+  .brand { font-size: 1rem; gap: .3rem }
+  .card { gap: .7rem; padding: 1rem }
+  .card strong { font-size: 1rem }
+  .actions { align-items: flex-start; flex-direction: column }
+  .intro p, .hero p { font-size: 1rem }
+}

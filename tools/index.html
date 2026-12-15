@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Free developer tools for config, APIs and infrastructure</title>
+  <meta name="description" content="Choose a free browser tool for .env, OpenAPI, GitHub Actions, Docker, SQL, Kubernetes, Terraform or secrets. Try a working example and run it locally.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/">
+  <link rel="stylesheet" href="./style.css">
+  
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="./"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="./#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="hero">
+      <div>
+        <div class="label">Developer tools / 01–08</div>
+        <h1>Check your files<br>before you ship<span>.</span></h1>
+        <p>Eight free browser playgrounds for configuration, code and infrastructure. Pick a file type to see a working example, read the finding and try it yourself.</p>
+        <a class="button" href="#library">Browse tools ↓</a>
+      </div>
+      <figure class="demo" aria-label="Example EnvGuard type mismatch">
+        <figcaption><span>EnvGuard</span> Schema diff</figcaption>
+        <pre><code><span>.env.example</span>
+PORT=<b>3000</b>
+
+<span>.env</span>
+PORT=<em>eighty</em></code></pre>
+        <a href="./env-schema-diff/">Type mismatch on line 1 →</a>
+      </figure>
+    </section>
+    <section id="library">
+      <h2>Choose a tool</h2>
+      <ul class="grid">
+      <li><a class="card c0" href="./env-schema-diff/">
+        <span class="file" aria-hidden="true">ENV</span>
+        <span><small>EnvGuard</small><strong>Compare a .env file with its schema</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c1" href="./openapi-breaking-changes/">
+        <span class="file" aria-hidden="true">API</span>
+        <span><small>SpecGuard</small><strong>Find breaking OpenAPI changes</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c2" href="./github-actions-lint/">
+        <span class="file" aria-hidden="true">YML</span>
+        <span><small>ActionGuard</small><strong>Lint a GitHub Actions workflow</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c3" href="./dockerfile-audit/">
+        <span class="file" aria-hidden="true">OCI</span>
+        <span><small>DockerGuard</small><strong>Audit a Dockerfile or Compose file</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c0" href="./sql-migration-lint/">
+        <span class="file" aria-hidden="true">SQL</span>
+        <span><small>SQLGuard</small><strong>Check a SQL migration for lock risks</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c1" href="./kubernetes-manifest-audit/">
+        <span class="file" aria-hidden="true">K8S</span>
+        <span><small>KubeGuard</small><strong>Audit a Kubernetes manifest</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c2" href="./terraform-iam-audit/">
+        <span class="file" aria-hidden="true">HCL</span>
+        <span><small>TerraformGuard</small><strong>Review Terraform IAM permissions</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      <li><a class="card c3" href="./secrets-scan/">
+        <span class="file" aria-hidden="true">TXT</span>
+        <span><small>SecretsGuard</small><strong>Scan a file for hardcoded secrets</strong></span>
+        <span class="arr" aria-hidden="true">→</span>
+      </a></li>
+      </ul>
+    </section>
+    <section class="suite">
+      <h2>Checking a whole repository?</h2>
+      <p><a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a> runs six offline audits in one command.</p>
+      <p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p>
+      <p>TerraformGuard and SecretsGuard are separate playgrounds.</p>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

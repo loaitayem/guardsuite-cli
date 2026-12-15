@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'none'; style-src 'self'; img-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>.env schema diff and missing key checker</title>
+  <meta name="description" content="Compare .env with .env.example in EnvGuard. Find missing keys, duplicate assignments and type mismatches, then generate a sanitized example file.">
+  <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/env-schema-diff/">
+  <link rel="stylesheet" href="../style.css">
+  <script type="application/ld+json">{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "EnvGuard",
+  "url": "https://loaitayem.github.io/envguard-schema-diff/",
+  "description": "Compare .env with .env.example in EnvGuard. Find missing keys, duplicate assignments and type mismatches, then generate a sanitized example file.",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "Web browser",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+  }
+}</script>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header><nav class="wrap" aria-label="Main">
+    <a class="brand" href="../"><span aria-hidden="true">✓</span>GuardSuite</a>
+    <a href="../#library">All tools</a>
+    <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">CLI · $29 ↗</a>
+  </nav></header>
+  <main id="main" class="wrap">
+    <section class="intro">
+      <div class="label"><a href="../">Tool guides</a> / EnvGuard</div>
+      <h1>How do I check a .env file against its schema before deploy?</h1>
+      <p>Put the settings you plan to deploy in the first editor and your checked-in .env.example in the second. EnvGuard compares the two and groups the differences by severity. Start with missing keys and type errors.</p>
+      <div class="actions">
+        <a class="button" href="https://loaitayem.github.io/envguard-schema-diff/" rel="noreferrer">Try EnvGuard free ↗</a>
+        <a href="https://github.com/loaitayem/envguard-schema-diff" rel="noreferrer">View on GitHub ↗</a>
+      </div>
+    </section>
+    <div class="layout">
+      <aside aria-label="Worked example">
+        <div class="panel">
+          <h2>Example input</h2>
+          <figure>
+            <figcaption>Your .env file</figcaption>
+            <pre><code>PORT=eighty</code></pre>
+          </figure>
+          <figure>
+            <figcaption>Schema · .env.example</figcaption>
+            <pre><code>PORT=3000</code></pre>
+          </figure>
+          <div class="finding"><strong>ENVGUARD_TYPE_MISMATCH</strong><p>EnvGuard reports a type error for PORT on line 1. The example describes a port, but the value in the deployment file is a string.</p></div>
+        </div>
+      </aside>
+      <article>
+        <h2>Why a key can match and still fail</h2>
+        <p>Both files have a PORT entry, so a checklist of names would pass. The example value also tells EnvGuard what kind of value to expect. Change eighty to 8080 in the first editor and watch the type error disappear. The two numbers can differ because each environment can listen on a different port.</p>
+        <p>Try removing PORT from the schema instead. The deployment file now contains an undocumented key. Before you add it back, check which spelling the application reads. Automatically documenting a typo would make the next comparison quieter while leaving the actual configuration mistake in place.</p>
+        <h2>What EnvGuard checks</h2>
+        <ul>
+          <li>Required keys missing from the deployment file and extra keys absent from the schema.</li>
+          <li>Duplicate assignments, empty values, placeholders and types that disagree with the example.</li>
+          <li>Invalid key names, missing equals signs, unclosed quotes and unescaped spaces.</li>
+          <li>Weak values on sensitive keys and matches for known credential formats.</li>
+        </ul>
+        <h2>Make an example file worth keeping</h2>
+        <p>Use Generate from .env to draft a sample with replacement values. The generator also drops comments. Bring back useful explanations by hand, especially where a teammate might need to know the unit of a timeout or whether a setting can be empty. Review the resulting file alongside the code that reads those settings.</p>
+        <p>If a schema already exists, use Add missing keys to .env.example to preserve the work you have done. Copy the Markdown report for review and keep the input editors out of screenshots. The findings mask values, but you can still see the text you typed.</p>
+        <h2>Run EnvGuard locally</h2>
+        <p>Open index.html directly from the checkout or use the local server below. Pick Clean Synchronized .env first, then change one value at a time to see how the counters respond.</p>
+        <pre><code>git clone --branch main --single-branch https://github.com/loaitayem/envguard-schema-diff
+cd envguard-schema-diff
+python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
+        <p>Visit <code>http://127.0.0.1:8080/</code> in your browser.</p>
+      </article>
+    </div>
+    <div class="more">Related guide <a href="../secrets-scan/">Scan a file for hardcoded secrets →</a></div>
+    <section class="suite">
+      <h2>GuardSuite CLI</h2>
+      <p>For a repository check that includes .env drift, run six audits in one command with <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
+    </section>
+  </main>
+  <footer class="wrap"><span>Fabroq · GuardSuite</span><a href="#main">Back to top ↑</a></footer>
+</body>
+</html>

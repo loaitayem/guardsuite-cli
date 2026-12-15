@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/env-schema-diff/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/openapi-breaking-changes/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/github-actions-lint/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/dockerfile-audit/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/sql-migration-lint/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/kubernetes-manifest-audit/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/terraform-iam-audit/</loc></url>
+  <url><loc>https://loaitayem.github.io/guardsuite-cli/tools/secrets-scan/</loc></url>
+</urlset>
