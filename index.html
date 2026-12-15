@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'; object-src 'none'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Audit a single .env, OpenAPI, GitHub Actions, Dockerfile, SQL or Kubernetes file locally with the free GuardSuite playground.">
+  <title>GuardSuite · DevSecOps Playground</title>
+  <link rel="icon" type="image/png" href="./favicon.png">
+  <link rel="stylesheet" href="./css/styles.css">
+  <script type="module" src="./js/app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#playground">Skip to playground</a>
+  <header class="mast">
+    <div class="wrap mast-row">
+      <a class="brand" href="./" aria-label="GuardSuite home"><img src="./favicon.png" alt="" width="30" height="30"> GuardSuite</a>
+      <nav aria-label="Main navigation"><a href="#compare">Compare editions</a><a class="buy" href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">Get Pro · $29.00 <span aria-hidden="true">↗</span></a></nav>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <h1>DevSecOps playground</h1>
+      <p>Spot risky settings before they ship. Pick a sample, paste code, or drop a file to see findings and a posture score. Your input stays in this browser.</p>
+    </section>
+    <section id="playground" class="workbench" aria-label="GuardSuite file auditor">
+      <div class="samples">
+        <span id="sample-label">Try a sample</span>
+        <div id="presets" role="group" aria-labelledby="sample-label"></div>
+      </div>
+      <div class="workspace">
+        <section class="input" aria-labelledby="input-title">
+          <div class="panel-head">
+            <h2 id="input-title">File input</h2>
+            <label class="open">Open file<input id="local-file" type="file" aria-label="Open one file"></label>
+          </div>
+          <label for="filename">File name</label>
+          <input id="filename" type="text" autocomplete="off" spellcheck="false" maxlength="256" placeholder="e.g. openapi.yaml">
+          <div id="dialect-row" hidden>
+            <label for="dialect">SQL dialect</label>
+            <select id="dialect"><option value="postgres">PostgreSQL</option><option value="sqlite">SQLite</option></select>
+          </div>
+          <div class="source-label"><label for="source">File contents</label><button id="clear" type="button">Clear</button></div>
+          <div id="drop">
+            <textarea id="source" spellcheck="false" autocomplete="off" autocapitalize="off" aria-describedby="limits" placeholder="Paste or drop a file here"></textarea>
+          </div>
+          <div id="limits">One UTF-8 text file · 300 lines · 24 KB · 8 findings shown</div>
+          <p id="file-status" role="status"></p>
+        </section>
+        <section class="results" aria-labelledby="results-title">
+          <div class="panel-head">
+            <h2 id="results-title">Audit results</h2>
+            <span id="engine"></span>
+          </div>
+          <div class="posture">
+            <div><div class="score-label">Posture score</div><div><strong id="score">–</strong><span class="out-of"> / 100</span></div></div>
+            <span id="grade">–</span>
+          </div>
+          <p id="scan-status" role="status">Loading auditor…</p>
+          <div id="counts" aria-label="Findings by severity"></div>
+          <ol id="findings" aria-label="Findings"></ol>
+          <p id="cap-note" hidden></p>
+          <noscript>Enable JavaScript to run the local audit.</noscript>
+        </section>
+      </div>
+    </section>
+    <section id="compare" class="below">
+      <h2>Free Playground vs. Pro CLI</h2>
+      <div class="comparison">
+        <table>
+          <thead><tr><th scope="col">Capability</th><th scope="col">Free Playground</th><th scope="col">Pro Offline CLI</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Audit scope</th><td>One file, up to 300 lines and 24 KB</td><td>Whole repositories across all six domains</td></tr>
+            <tr><th scope="row">Findings</th><td>Top 8 displayed, all findings scored</td><td>Full findings and composite repository score</td></tr>
+            <tr><th scope="row">Reports</th><td>On-screen results</td><td>HTML, SARIF, CSV and JSON</td></tr>
+            <tr><th scope="row">Workflow</th><td>Runs in the browser</td><td>Runs offline in Node.js with CI gates and a pre-commit template</td></tr>
+            <tr><th scope="row">Price</th><td>Free · MIT</td><td><a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">$29.00 on itch.io <span aria-hidden="true">↗</span></a></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <details><summary>How scoring works</summary><p>Scores start at 100. Critical, high, medium and low findings deduct 20, 8, 3 and 1 points respectively. Repeats of a rule carry a quarter of the penalty. Any critical finding caps the score at 69. Grades: A ≥ 90, B ≥ 80, C ≥ 70, D ≥ 60, F below 60. The audit is a first pass and can miss issues.</p></details>
+    </section>
+    <section class="below" aria-labelledby="extensions-title">
+      <h2 id="extensions-title">Open-source VS Code extensions</h2>
+      <p>Six extensions supply the playground’s audit engines. TerraformGuard and SecretsGuard are companion projects.</p>
+      <ul class="extensions">
+        <li><a href="https://github.com/loaitayem/envguard-schema-diff" rel="noreferrer">EnvGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/specguard-openapi-diff" rel="noreferrer">SpecGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/actionguard-ci-lint" rel="noreferrer">ActionGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/dockerguard-audit" rel="noreferrer">DockerGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/sqlguard-migrations" rel="noreferrer">SQLGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/kubeguard-k8s-audit" rel="noreferrer">KubeGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/terraformguard-hcl-audit" rel="noreferrer">TerraformGuard ↗</a></li>
+        <li><a href="https://github.com/loaitayem/secretsguard-scan" rel="noreferrer">SecretsGuard ↗</a></li>
+      </ul>
+    </section>
+  </main>
+  <footer class="wrap footer"><span>GuardSuite Playground · MIT</span><span>Built by Fabroq with AI assistance.</span></footer>
+</body>
+</html>
