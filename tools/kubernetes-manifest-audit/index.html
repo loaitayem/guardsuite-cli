@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Kubernetes manifest and RBAC audit for YAML</title>
-  <meta name="description" content="Check Kubernetes manifests and RBAC in KubeGuard. Find mutable image references, review workload settings and inspect a proposed hardening diff.">
+  <meta name="description" content="Check Kubernetes manifests and RBAC in ManifestLantern. Find mutable image references, review workload settings and inspect a proposed hardening diff.">
   <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/kubernetes-manifest-audit/">
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "KubeGuard",
+  "name": "ManifestLantern",
   "url": "https://loaitayem.github.io/kubeguard-k8s-audit/",
-  "description": "Check Kubernetes manifests and RBAC in KubeGuard. Find mutable image references, review workload settings and inspect a proposed hardening diff.",
+  "description": "Check Kubernetes manifests and RBAC in ManifestLantern. Find mutable image references, review workload settings and inspect a proposed hardening diff.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web browser",
   "offers": {
@@ -33,11 +33,11 @@
   </nav></header>
   <main id="main" class="wrap">
     <section class="intro">
-      <div class="label"><a href="../">Tool guides</a> / KubeGuard</div>
+      <div class="label"><a href="../">Tool guides</a> / ManifestLantern</div>
       <h1>How do I audit Kubernetes YAML before applying it?</h1>
-      <p>Open a manifest in KubeGuard and use the document and line numbers to locate each finding. You can keep a workload, a Service and a role in the same editor by separating the YAML documents with three dashes.</p>
+      <p>Open a manifest in ManifestLantern and use the document and line numbers to locate each finding. You can keep a workload, a Service and a role in the same editor by separating the YAML documents with three dashes.</p>
       <div class="actions">
-        <a class="button" href="https://loaitayem.github.io/kubeguard-k8s-audit/" rel="noreferrer">Try KubeGuard free ↗</a>
+        <a class="button" href="https://loaitayem.github.io/kubeguard-k8s-audit/" rel="noreferrer">Try ManifestLantern free ↗</a>
         <a href="https://github.com/loaitayem/kubeguard-k8s-audit" rel="noreferrer">View on GitHub ↗</a>
       </div>
     </section>
@@ -56,14 +56,14 @@ spec:
     - name: web
       image: nginx:latest</code></pre>
           </figure>
-          <div class="finding"><strong>KG-009</strong><p>On line 8, KubeGuard flags nginx:latest as a mutable image reference. Filter by KG-009 to isolate that finding.</p></div>
+          <div class="finding"><strong>KG-009</strong><p>On line 8, ManifestLantern flags nginx:latest as a mutable image reference. Filter by KG-009 to isolate that finding.</p></div>
         </div>
       </aside>
       <article>
         <h2>Which image will the next Pod run?</h2>
         <p>The YAML above can stay exactly the same while the image behind the latest tag changes. That makes it hard to connect a later rollout to the image you tested. Read the image field alongside the version recorded by your build process and decide how precisely the manifest should identify it.</p>
         <p>Try replacing latest with a release tag in the editor. Look at the image finding again, then clear the rule filter. Other findings still describe this small Pod. A release tag can help name a version. A digest identifies the particular image when you need that stronger guarantee.</p>
-        <h2>What KubeGuard checks</h2>
+        <h2>What ManifestLantern checks</h2>
         <ul>
           <li>Mutable image references and incomplete CPU or memory resource settings.</li>
           <li>Container settings for running as root, privilege escalation and a writable root filesystem.</li>
@@ -73,7 +73,7 @@ spec:
         <h2>Check the document before editing</h2>
         <p>A container named web might appear in more than one workload. Follow the document number back to the right kind and metadata name before applying a suggestion. The diff shows additions only. A setting already present in the manifest may need a deliberate edit in your source file.</p>
         <p>For example, a process may write temporary files while starting. Before changing its filesystem settings, account for those writes and test the workload. The score covers the bundled rules and the YAML subset the reader understands. Verifying what a running cluster actually permits takes a separate review.</p>
-        <h2>Run KubeGuard locally</h2>
+        <h2>Run ManifestLantern locally</h2>
         <p>Serve the playground branch locally, choose the multi-document RBAC sample and filter by rule. Download a CSV to keep document locations with your review without copying manifest values into it.</p>
         <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/kubeguard-k8s-audit
 cd kubeguard-k8s-audit

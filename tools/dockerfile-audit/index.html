@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Dockerfile audit and Docker Compose checker</title>
-  <meta name="description" content="Review a Dockerfile or Docker Compose file in DockerGuard. Check file copies, final users and package cleanup, then preview a unified diff.">
+  <meta name="description" content="Review a Dockerfile or Docker Compose file in LayerLantern. Check file copies, final users and package cleanup, then preview a unified diff.">
   <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/dockerfile-audit/">
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "DockerGuard",
+  "name": "LayerLantern",
   "url": "https://loaitayem.github.io/dockerguard-audit/",
-  "description": "Review a Dockerfile or Docker Compose file in DockerGuard. Check file copies, final users and package cleanup, then preview a unified diff.",
+  "description": "Review a Dockerfile or Docker Compose file in LayerLantern. Check file copies, final users and package cleanup, then preview a unified diff.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web browser",
   "offers": {
@@ -33,11 +33,11 @@
   </nav></header>
   <main id="main" class="wrap">
     <section class="intro">
-      <div class="label"><a href="../">Tool guides</a> / DockerGuard</div>
+      <div class="label"><a href="../">Tool guides</a> / LayerLantern</div>
       <h1>How do I audit a Dockerfile before building the image?</h1>
-      <p>Paste the Dockerfile into DockerGuard and select Dockerfile if detection picks the wrong file type. Read the findings next to the proposed diff. You can see the suggested edits without building an image or changing the file.</p>
+      <p>Paste the Dockerfile into LayerLantern and select Dockerfile if detection picks the wrong file type. Read the findings next to the proposed diff. You can see the suggested edits without building an image or changing the file.</p>
       <div class="actions">
-        <a class="button" href="https://loaitayem.github.io/dockerguard-audit/" rel="noreferrer">Try DockerGuard free ↗</a>
+        <a class="button" href="https://loaitayem.github.io/dockerguard-audit/" rel="noreferrer">Try LayerLantern free ↗</a>
         <a href="https://github.com/loaitayem/dockerguard-audit" rel="noreferrer">View on GitHub ↗</a>
       </div>
     </section>
@@ -60,7 +60,7 @@ CMD ["node", "app.js"]</code></pre>
         <h2>Choose the instruction that describes the copy</h2>
         <p>Here the image needs one ordinary file in the working directory. A reviewer can read COPY and know exactly what the instruction is meant to do. ADD has additional behavior for inputs such as local archives. Check whether a build depends on that behavior before accepting a replacement elsewhere.</p>
         <p>Look at the file path in the preview and compare it with the original. In this case the source and destination stay the same. Change just the instruction in the editor and filter the table by the rule number. Other findings, such as a missing health check, have their own reasons to stay visible.</p>
-        <h2>What DockerGuard checks</h2>
+        <h2>What LayerLantern checks</h2>
         <ul>
           <li>Use of ADD for local files where COPY would express the same intent.</li>
           <li>A final stage that runs as root, including user settings inherited from a named stage.</li>
@@ -70,7 +70,7 @@ CMD ["node", "app.js"]</code></pre>
         <h2>Read the last stage first</h2>
         <p>A build stage may need a different user from the one that runs the application. Trace the final FROM line back to its named stage and look for the last USER that applies. The multi-stage check takes that inheritance into account. The hardened sample gives you a second Dockerfile to compare.</p>
         <p>Treat the reclaimable space figure as a model. Measure the built image separately if size is the decision you need to make. For a Compose review, switch file type and inspect its findings independently. The free Compose rules leave environment values outside the audit.</p>
-        <h2>Run DockerGuard locally</h2>
+        <h2>Run LayerLantern locally</h2>
         <p>Serve the checkout over HTTP so the browser can load its modules. Drop in one file, inspect the proposed changes, and download a Markdown report if you want to discuss them before editing.</p>
         <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/dockerguard-audit
 cd dockerguard-audit

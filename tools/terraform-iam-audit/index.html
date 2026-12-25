@@ -6,15 +6,15 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>Terraform IAM policy checker for HCL files</title>
-  <meta name="description" content="Audit a Terraform file in TerraformGuard. Identify broad IAM statements, find the HCL line and review a redacted report before checking the plan.">
+  <meta name="description" content="Audit a Terraform file in InfraLantern. Identify broad IAM statements, find the HCL line and review a redacted report before checking the plan.">
   <link rel="canonical" href="https://loaitayem.github.io/guardsuite-cli/tools/terraform-iam-audit/">
   <link rel="stylesheet" href="../style.css">
   <script type="application/ld+json">{
   "@context": "https://schema.org",
   "@type": "SoftwareApplication",
-  "name": "TerraformGuard",
+  "name": "InfraLantern",
   "url": "https://loaitayem.github.io/terraformguard-hcl-audit/",
-  "description": "Audit a Terraform file in TerraformGuard. Identify broad IAM statements, find the HCL line and review a redacted report before checking the plan.",
+  "description": "Audit a Terraform file in InfraLantern. Identify broad IAM statements, find the HCL line and review a redacted report before checking the plan.",
   "applicationCategory": "DeveloperApplication",
   "operatingSystem": "Web browser",
   "offers": {
@@ -33,11 +33,11 @@
   </nav></header>
   <main id="main" class="wrap">
     <section class="intro">
-      <div class="label"><a href="../">Tool guides</a> / TerraformGuard</div>
+      <div class="label"><a href="../">Tool guides</a> / InfraLantern</div>
       <h1>How do I check Terraform IAM policies for broad permissions?</h1>
-      <p>Open one .tf file in TerraformGuard and filter the findings for IAM. Read the actions and resources together in the original statement. The rule points to the statement that needs review and leaves source values out of reports.</p>
+      <p>Open one .tf file in InfraLantern and filter the findings for IAM. Read the actions and resources together in the original statement. The rule points to the statement that needs review and leaves source values out of reports.</p>
       <div class="actions">
-        <a class="button" href="https://loaitayem.github.io/terraformguard-hcl-audit/" rel="noreferrer">Try TerraformGuard free ↗</a>
+        <a class="button" href="https://loaitayem.github.io/terraformguard-hcl-audit/" rel="noreferrer">Try InfraLantern free ↗</a>
         <a href="https://github.com/loaitayem/terraformguard-hcl-audit" rel="noreferrer">View on GitHub ↗</a>
       </div>
     </section>
@@ -54,14 +54,14 @@
   }
 }</code></pre>
           </figure>
-          <div class="finding"><strong>TG-002</strong><p>TerraformGuard flags overly broad IAM permissions at the statement on line 2. Both lists contain a wildcard.</p></div>
+          <div class="finding"><strong>TG-002</strong><p>InfraLantern flags overly broad IAM permissions at the statement on line 2. Both lists contain a wildcard.</p></div>
         </div>
       </aside>
       <article>
         <h2>Start with the job the policy describes</h2>
         <p>A name like reports suggests a narrow purpose. The statement itself says much less about that purpose than the name does. If a reporting job reads one set of objects, write down which operations it needs and which objects those operations apply to. Compare that list with the two fields in the example.</p>
         <p>A warning about this document tells you where to look in the source. It cannot tell you which identity eventually gets the policy. Follow the document reference through the module and check the resulting plan before drawing conclusions about the deployed role.</p>
-        <h2>What TerraformGuard checks</h2>
+        <h2>What InfraLantern checks</h2>
         <ul>
           <li>Broad IAM actions and resources in supported policy statements.</li>
           <li>Missing bounds on Terraform or provider versions and unsafe state backend settings.</li>
@@ -71,7 +71,7 @@
         <h2>Keep the report and the source together</h2>
         <p>Use the line and column to find the statement while the original HCL is open. The downloaded report uses a generic file alias, so keep track of the file and revision you reviewed. That small detail helps when two modules happen to declare similar policies at the same line.</p>
         <p>The hardening preview suggests additions. Narrowing an existing list can require replacing values, so compare the proposal with the current block before editing. For a variables file, select .tfvars and review it separately. The browser reads one file at a time and accepts inputs up to one MiB.</p>
-        <h2>Run TerraformGuard locally</h2>
+        <h2>Run InfraLantern locally</h2>
         <p>Serve the static checkout, select the wildcard IAM sample and try the rule filter. Clear it again to review the other findings in the same file before exporting a Markdown summary.</p>
         <pre><code>git clone --branch gh-pages --single-branch https://github.com/loaitayem/terraformguard-hcl-audit
 cd terraformguard-hcl-audit
@@ -82,7 +82,7 @@ python3 -m http.server 8080 --bind 127.0.0.1</code></pre>
     <div class="more">Related guide <a href="../kubernetes-manifest-audit/">Audit a Kubernetes manifest →</a></div>
     <section class="suite">
       <h2>GuardSuite CLI</h2>
-      <p>TerraformGuard is separate. For six other repository audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
+      <p>InfraLantern is separate. For six other repository audits in one command, see <a href="https://loaitayem.itch.io/guardsuite-cli" rel="noreferrer">GuardSuite CLI ($29 one-time) ↗</a>.</p>
       <details><summary>Which audits are included?</summary><p>Six audit engines in one CLI: EnvGuard (44 secret patterns plus drift against .env.example), SpecGuard (OpenAPI 3.0/3.1 contract lint), ActionGuard (15 workflow rules), DockerGuard (16 Dockerfile and Compose rules), SQLGuard (16 migration rules, Postgres or SQLite) and KubeGuard (16 manifest rules).</p></details>
     </section>
   </main>
