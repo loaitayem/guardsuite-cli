@@ -46,3 +46,5 @@ gh api --method POST repos/loaitayem/guardsuite-cli/pages -f 'source[branch]=gh-
 ```
 
 If the repo or Pages source already exists, check its current branch and settings before applying changes. GitHub Pages serves the root of `gh-pages`. The `.nojekyll` marker preserves the files as-is and the relative assets support the project URL prefix.
+
+© 2026 FABROQ LLC. Terms of use: see [LICENSE](LICENSE).
