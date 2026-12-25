@@ -83,7 +83,7 @@ test('token-shaped fixtures are rejected by the hygiene patterns', () => {
 });
 test('checkout and all eight extension source links are present', () => {
   const html = read('index.html');
-  assert.equal([...html.matchAll(/href="https:\/\/github\.com\/loaitayem\//g)].length, 8);
+  assert.equal([...html.matchAll(/href="https:\/\/github\.com\/loaitayem\/(?!guardsuite-cli\/blob\/)/g)].length, 8);
   assert.equal([...html.matchAll(/href="https:\/\/loaitayem\.itch\.io\/guardsuite-cli"/g)].length, 2);
 });
 

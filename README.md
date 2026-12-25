@@ -13,7 +13,7 @@ The free GuardSuite 1.0 playground audits one UTF-8 text file in your browser. C
 
 The page loads its static assets from its own origin. Audit contents remain in browser memory. There are no uploads, analytics, persistent storage, third-party assets, or package installs. The external project and purchase links open only when selected, with no referrer. Findings are a first-pass review and can miss problems.
 
-The [$29.00 Pro Offline CLI](https://loaitayem.itch.io/guardsuite-cli) adds repository scanning, full findings, CI gates and report files (HTML, SARIF, CSV and JSON). The playground and its browser bundle are MIT-licensed. The separately distributed Pro CLI has a commercial license. Fabroq developed this project with AI assistance.
+The [$29.00 Pro Offline CLI](https://loaitayem.itch.io/guardsuite-cli) adds repository scanning, full findings, CI gates and report files (HTML, SARIF, CSV and JSON). The playground and its browser bundle are free to use, not to resell. The separately distributed Pro CLI has a commercial license. Fabroq developed this project with AI assistance.
 
 ## Verify locally
 
