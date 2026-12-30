@@ -81,10 +81,10 @@ test('token-shaped fixtures are rejected by the hygiene patterns', () => {
   }
   assert.ok(!credentialPatterns.some(pattern => pattern.test(read('js/app.js'))));
 });
-test('checkout and all eight extension source links are present', () => {
+test('all eight extension source links are present and no page offers the former paid CLI', () => {
   const html = read('index.html');
   assert.equal([...html.matchAll(/href="https:\/\/github\.com\/loaitayem\/(?!guardsuite-cli\/blob\/)/g)].length, 8);
-  assert.equal([...html.matchAll(/href="https:\/\/loaitayem\.itch\.io\/guardsuite-cli"/g)].length, 2);
+  for (const page of ['index.html', 'tools/index.html', 'README.md', ...['dockerfile-audit', 'env-schema-diff', 'github-actions-lint', 'kubernetes-manifest-audit', 'openapi-breaking-changes', 'secrets-scan', 'sql-migration-lint', 'terraform-iam-audit'].map((name) => `tools/${name}/index.html`)]) assert.doesNotMatch(read(page), /itch\.io\/guardsuite|\$29|class="buy"|Pro Offline/, page);
 });
 
 const mutants = [
